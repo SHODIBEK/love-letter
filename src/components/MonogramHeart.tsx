@@ -34,7 +34,7 @@ export default function MonogramHeart({ className, draw = false, tone = 'burgund
           <stop offset="1" stopColor={main} stopOpacity="0.75" />
         </linearGradient>
         <clipPath id={`mc-${uid}`}>
-          <path d={HEART_INNER} />
+          <path d={HEART} />
         </clipPath>
         <radialGradient id={`mv-${uid}`} cx="50%" cy="42%" r="62%">
           <stop offset="0.6" stopColor="#3b1a22" stopOpacity="0" />
@@ -46,25 +46,27 @@ export default function MonogramHeart({ className, draw = false, tone = 'burgund
           {...(draw ? { initial: { opacity: 0, scale: 1.04 }, animate: { opacity: 1, scale: 1 }, transition: { delay: 0.5, duration: 1.8, ease: [0.22, 0.61, 0.36, 1] as const } } : {})}
           style={{ transformOrigin: '100px 100px' }}
         >
-          <path d={HEART} fill="#FFF8F0" />
           <g clipPath={`url(#mc-${uid})`}>
-            <image href={photo} x="38" y="44" width="124" height="124" preserveAspectRatio="xMidYMid slice" />
+            <image href={photo} x="28" y="32" width="144" height="144" preserveAspectRatio="xMidYMid slice" />
             {/* лёгкий тёплый тон и мягкая виньетка, чтобы фото вписалось в палитру */}
-            <path d={HEART_INNER} fill="#E8C4C4" opacity="0.1" style={{ mixBlendMode: 'soft-light' }} />
-            <path d={HEART_INNER} fill={`url(#mv-${uid})`} />
+            <path d={HEART} fill="#E8C4C4" opacity="0.1" style={{ mixBlendMode: 'soft-light' }} />
+            <path d={HEART} fill={`url(#mv-${uid})`} />
           </g>
         </motion.g>
       )}
       <motion.path d={HEART} fill="none" stroke={`url(#mh-${uid})`} strokeWidth="2.6" strokeLinecap="round" {...pathAnim} />
+      {!photo && (
       <motion.path
         d={HEART_INNER}
         fill="none"
         stroke={accent}
-        strokeWidth={photo ? 1.6 : 1}
+        strokeWidth="1"
         strokeOpacity="0.85"
         {...(draw ? { ...pathAnim, transition: { ...pathAnim.transition, delay: 0.35 } } : {})}
       />
+      )}
       {/* маленькие завитки-листочки у верхней ложбинки */}
+      {!photo && (
       <motion.path
         d="M100 54C96 44 88 40 82 42M100 54C104 44 112 40 118 42"
         fill="none"
@@ -73,6 +75,7 @@ export default function MonogramHeart({ className, draw = false, tone = 'burgund
         strokeLinecap="round"
         {...(draw ? { ...pathAnim, transition: { ...pathAnim.transition, delay: 0.6 } } : {})}
       />
+      )}
       {!photo && (
       <motion.text
         x="100"
