@@ -13,10 +13,12 @@ type Props = {
   /** Прорисовывать контур при появлении. */
   draw?: boolean
   tone?: 'burgundy' | 'gold'
+  /** Фото внутри сердца вместо монограммы. */
+  photo?: string
 }
 
 /** Изящное сердце с монограммой SH — линейная гравировка. */
-export default function MonogramHeart({ className, draw = false, tone = 'burgundy' }: Props) {
+export default function MonogramHeart({ className, draw = false, tone = 'burgundy', photo }: Props) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   const main = tone === 'burgundy' ? colors.burgundy : colors.gold
   const accent = colors.gold
@@ -31,13 +33,34 @@ export default function MonogramHeart({ className, draw = false, tone = 'burgund
           <stop offset="0" stopColor={main} stopOpacity="0.95" />
           <stop offset="1" stopColor={main} stopOpacity="0.75" />
         </linearGradient>
+        <clipPath id={`mc-${uid}`}>
+          <path d={HEART_INNER} />
+        </clipPath>
+        <radialGradient id={`mv-${uid}`} cx="50%" cy="42%" r="62%">
+          <stop offset="0.6" stopColor="#3b1a22" stopOpacity="0" />
+          <stop offset="1" stopColor="#3b1a22" stopOpacity="0.35" />
+        </radialGradient>
       </defs>
+      {photo && (
+        <motion.g
+          {...(draw ? { initial: { opacity: 0, scale: 1.04 }, animate: { opacity: 1, scale: 1 }, transition: { delay: 0.5, duration: 1.8, ease: [0.22, 0.61, 0.36, 1] as const } } : {})}
+          style={{ transformOrigin: '100px 100px' }}
+        >
+          <path d={HEART} fill="#FFF8F0" />
+          <g clipPath={`url(#mc-${uid})`}>
+            <image href={photo} x="38" y="44" width="124" height="124" preserveAspectRatio="xMidYMid slice" />
+            {/* лёгкий тёплый тон и мягкая виньетка, чтобы фото вписалось в палитру */}
+            <path d={HEART_INNER} fill="#E8C4C4" opacity="0.1" style={{ mixBlendMode: 'soft-light' }} />
+            <path d={HEART_INNER} fill={`url(#mv-${uid})`} />
+          </g>
+        </motion.g>
+      )}
       <motion.path d={HEART} fill="none" stroke={`url(#mh-${uid})`} strokeWidth="2.6" strokeLinecap="round" {...pathAnim} />
       <motion.path
         d={HEART_INNER}
         fill="none"
         stroke={accent}
-        strokeWidth="1"
+        strokeWidth={photo ? 1.6 : 1}
         strokeOpacity="0.85"
         {...(draw ? { ...pathAnim, transition: { ...pathAnim.transition, delay: 0.35 } } : {})}
       />
@@ -50,6 +73,7 @@ export default function MonogramHeart({ className, draw = false, tone = 'burgund
         strokeLinecap="round"
         {...(draw ? { ...pathAnim, transition: { ...pathAnim.transition, delay: 0.6 } } : {})}
       />
+      {!photo && (
       <motion.text
         x="100"
         y="118"
@@ -64,6 +88,7 @@ export default function MonogramHeart({ className, draw = false, tone = 'burgund
       >
         {content.monogram}
       </motion.text>
+      )}
     </svg>
   )
 }

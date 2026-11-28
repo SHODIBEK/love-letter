@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { RotateCcw } from 'lucide-react'
 import MonogramHeart from './MonogramHeart'
+import weddingPhoto from '../assets/wedding.webp'
 import { content } from '../config/content'
 import { ease } from '../config/animation'
 
@@ -25,14 +26,14 @@ export default function FinalScreen({ reduced, onReplay }: Props) {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.8 }}
     >
-      <motion.div {...rise(0.6)} className="relative w-[min(48vw,13rem)]">
+      <motion.div {...rise(0.6)} className="relative w-[min(68vw,17.5rem,38dvh)]">
         {/* тёплое свечение за сердцем */}
         <div
           aria-hidden
           className="glow absolute -inset-[35%] rounded-full"
           style={{ background: 'radial-gradient(circle, rgba(232,196,196,0.55) 0%, rgba(255,240,220,0.35) 40%, rgba(255,248,240,0) 70%)' }}
         />
-        <MonogramHeart className="relative h-auto w-full drop-shadow-[0_10px_24px_rgba(150,62,81,0.18)]" draw={!reduced} />
+        <MonogramHeart className="relative h-auto w-full drop-shadow-[0_10px_24px_rgba(150,62,81,0.18)]" draw={!reduced} photo={weddingPhoto} />
       </motion.div>
 
       <motion.p {...rise(1.6)} className="signature mt-6 px-4">
