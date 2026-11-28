@@ -1,0 +1,17 @@
+node_modules
+dist
+*.local
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+npm-debug.log*
+
+# Исходники, которые не нужны на сайте:
+# оригинал видео (копия для сайта лежит в public/videos/message.mp4)
+/videos/
+# визуальные референсы
+/references/
+# скриншоты проверки
+/screenshots/
+*.tsbuildinfo

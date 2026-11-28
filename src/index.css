@@ -1,0 +1,264 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --milk: #fff8f0;
+  --cream: #f5e9df;
+  --powder: #e8c4c4;
+  --burgundy: #963e51;
+  --gold: #c9a478;
+  --ink: #5a2a35;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+html {
+  background: var(--milk);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  text-rendering: optimizeLegibility;
+}
+
+.app-shell {
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+}
+
+.safe-pad {
+  padding-top: max(1.25rem, var(--safe-top));
+  padding-bottom: max(1.25rem, var(--safe-bottom));
+  padding-left: max(1rem, var(--safe-left));
+  padding-right: max(1rem, var(--safe-right));
+}
+
+/* ── Типографика ───────────────────────────────── */
+.title-script {
+  font-family: 'Marck Script', cursive;
+  font-size: clamp(1.9rem, 7.4vw, 3.4rem);
+  line-height: 1.15;
+  color: var(--burgundy);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7), 0 10px 30px rgba(150, 62, 81, 0.14);
+}
+
+.teaser {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.15rem, 4.6vw, 1.7rem);
+  line-height: 1.3;
+  color: #6e3443;
+}
+
+.hint {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(0.68rem, 2.9vw, 0.82rem);
+  letter-spacing: clamp(0.14em, 0.8vw, 0.24em);
+  white-space: nowrap;
+  text-transform: uppercase;
+  color: #a9865d;
+}
+
+.signature {
+  font-family: 'Marck Script', cursive;
+  font-size: clamp(2rem, 8vw, 3.2rem);
+  line-height: 1.2;
+  color: var(--burgundy);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* ── Конверт ───────────────────────────────────── */
+.envelope-stage {
+  width: min(86vw, 34rem, calc((100dvh - 17rem) * 1.42));
+  min-width: 15rem;
+  aspect-ratio: 10 / 7;
+  perspective: 1400px;
+  perspective-origin: 50% 0%;
+}
+
+@supports not (height: 100dvh) {
+  .envelope-stage {
+    width: min(86vw, 34rem, calc((100vh - 17rem) * 1.42));
+  }
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.paper-texture {
+  background-image: var(--paper-url);
+  background-size: 384px 384px;
+}
+
+/* ── Лепестки ──────────────────────────────────── */
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, -15vh, 0) rotate(var(--r0)) rotateX(0deg);
+  }
+  50% {
+    transform: translate3d(var(--dx), 50vh, 0) rotate(calc(var(--r0) + 140deg)) rotateX(55deg);
+  }
+  100% {
+    transform: translate3d(calc(var(--dx) * -0.4), 115vh, 0) rotate(calc(var(--r0) + 300deg)) rotateX(0deg);
+  }
+}
+
+@keyframes petal-sway {
+  0%,
+  100% {
+    margin-left: 0;
+  }
+  50% {
+    margin-left: var(--sway);
+  }
+}
+
+.petal {
+  position: absolute;
+  top: 0;
+  will-change: transform;
+  animation: petal-fall var(--dur) linear infinite, petal-sway calc(var(--dur) / 3) ease-in-out infinite;
+  animation-delay: var(--delay), var(--delay);
+}
+
+@keyframes glow-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
+}
+
+.glow {
+  animation: glow-breathe 9s ease-in-out infinite;
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Плеер ─────────────────────────────────────── */
+.player-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  height: 28px;
+  cursor: pointer;
+  touch-action: none;
+}
+.player-range:focus-visible {
+  outline: none;
+}
+.player-range::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(
+    to right,
+    var(--gold) 0%,
+    var(--gold) var(--fill, 0%),
+    rgba(255, 248, 240, 0.28) var(--fill, 0%),
+    rgba(255, 248, 240, 0.28) 100%
+  );
+}
+.player-range::-moz-range-track {
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(255, 248, 240, 0.28);
+}
+.player-range::-moz-range-progress {
+  height: 3px;
+  border-radius: 3px;
+  background: var(--gold);
+}
+.player-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5.5px;
+  border-radius: 50%;
+  background: var(--milk);
+  border: 2px solid var(--gold);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+.player-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--milk);
+  border: 2px solid var(--gold);
+}
+.player-range:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px rgba(201, 164, 120, 0.45);
+}
+
+.player-frame:fullscreen {
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: none !important;
+  border-radius: 0 !important;
+  border: 0 !important;
+  background: #000;
+}
+.player-frame:-webkit-full-screen {
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: none !important;
+  border-radius: 0 !important;
+  border: 0 !important;
+  background: #000;
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petal,
+  .glow {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
